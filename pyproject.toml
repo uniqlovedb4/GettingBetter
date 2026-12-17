@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mimic-gui"
+version = "1.0.0"
+description = "GUI Discord server cloner - engine ported from mimic.py, customtkinter UI."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "killywilly" }]
+dependencies = [
+    "customtkinter>=5.2",
+    "Pillow>=10",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+
+[project.scripts]
+mimic = "mimic_gui.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+# reference/ is read-only third-party material kept for provenance, not our code.
+extend-exclude = ["reference"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["B008", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["SIM117"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+warn_unreachable = true
+pretty = true
+
+[[tool.mypy.overrides]]
+module = ["customtkinter.*", "PIL.*", "requests.*"]
+ignore_missing_imports = true
+
+# customtkinter ships no stubs, so its widgets arrive as Any. Subclassing them is
+# the only way to compose the UI; the strict checks still apply to our own code.
+[[tool.mypy.overrides]]
+module = ["mimic_gui.ui.*"]
+disallow_subclassing_any = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

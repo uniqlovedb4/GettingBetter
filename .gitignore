@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.spec.bak
+mimic_error.log
+config.json
+packaging/release/
+packaging/mimic.ico
+Mimic-v*.zip
+# Research clones stay on disk read-only; only the original engine is committed.
+reference/*/
